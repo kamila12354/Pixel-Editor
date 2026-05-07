@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechWave</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class"
+    }
+  </script>
+
+  <!-- Alpine -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body x-data="{ dark: false, open: false }" :class="{ 'dark': dark }" class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+
+<!-- NAVBAR -->
+<header class="sticky top-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur z-50 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+    <div class="text-xl font-bold text-indigo-600">TechWave</div>
+
+    <nav class="hidden md:flex space-x-8">
+      <a href="#" class="hover:text-indigo-600">Strona główna</a>
+      <a href="#" class="hover:text-indigo-600">Usługi</a>
+      <a href="#" class="hover:text-indigo-600">Kontakt</a>
+    </nav>
+
+    <div class="flex items-center space-x-4">
+      <!-- Dark mode -->
+      <button @click="dark = !dark" class="text-xl">
+        <span x-text="dark ? '☀️' : '🌙'"></span>
+      </button>
+
+      <button class="hidden md:block bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+        Wycena
+      </button>
+
+      <!-- Hamburger -->
+      <button @click="open = !open" class="md:hidden text-2xl">
+        ☰
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div x-show="open" x-transition class="md:hidden px-4 pb-4 space-y-2">
+    <a href="#" class="block">Strona główna</a>
+    <a href="#" class="block">Usługi</a>
+    <a href="#" class="block">Kontakt</a>
+    <button class="w-full bg-indigo-600 text-white py-2 rounded-lg">
+      Wycena
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white py-20">
+  <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+
+    <div>
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-6">
+        Tworzymy cyfrową przyszłość
+      </h1>
+      <p class="mb-6 text-lg">
+        Projektujemy nowoczesne strony internetowe, aplikacje mobilne i rozwiązania chmurowe.
+      </p>
+
+      <div class="flex gap-4">
+        <button class="bg-white text-indigo-600 px-6 py-3 rounded-lg hover:scale-105 transition">
+          Dowiedz się więcej
+        </button>
+        <button class="border border-white px-6 py-3 rounded-lg hover:bg-white hover:text-indigo-600 transition">
+          Skontaktuj się
+        </button>
+      </div>
+    </div>
+
+    <div class="hidden md:block h-64 rounded-2xl bg-gradient-to-br from-white/20 to-white/5 backdrop-blur"></div>
+
+  </div>
+</section>
+
+<!-- STATYSTYKI -->
+<section class="py-16">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6">
+    
+    <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm">
+      <div class="text-5xl font-extrabold text-indigo-600">150+</div>
+      <p class="text-gray-500 dark:text-gray-400">Klientów</p>
+    </div>
+
+    <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm">
+      <div class="text-5xl font-extrabold text-indigo-600">320</div>
+      <p class="text-gray-500 dark:text-gray-400">Projektów</p>
+    </div>
+
+    <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm">
+      <div class="text-5xl font-extrabold text-indigo-600">8</div>
+      <p class="text-gray-500 dark:text-gray-400">Lat</p>
+    </div>
+
+    <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm">
+      <div class="text-5xl font-extrabold text-indigo-600">12</div>
+      <p class="text-gray-500 dark:text-gray-400">Krajów</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- USŁUGI -->
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-4 text-center mb-12">
+    <h2 class="text-3xl font-bold">Nasze usługi</h2>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-8">
+
+    <!-- Web -->
+    <div class="p-6 bg-white dark:bg-gray-800 rounded-2xl shadow hover:shadow-lg hover:-translate-y-2 transition-all">
+      <div class="w-12 h-12 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600 mb-4">W</div>
+      <h3 class="text-xl font-bold mb-2">Web Design</h3>
+      <ul class="space-y-2 text-sm">
+        <li>✔ Responsywny design</li>
+        <li>✔ SEO</li>
+        <li>✔ Wydajność</li>
+      </ul>
+    </div>
+
+    <!-- Mobile -->
+    <div class="p-6 bg-white dark:bg-gray-800 rounded-2xl shadow hover:shadow-lg hover:-translate-y-2 transition-all">
+      <div class="w-12 h-12 flex items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mb-4">M</div>
+      <h3 class="text-xl font-bold mb-2">Mobile Apps</h3>
+      <ul class="space-y-2 text-sm">
+        <li>✔ iOS & Android</li>
+        <li>✔ React Native</li>
+        <li>✔ API</li>
+      </ul>
+    </div>
+
+    <!-- Cloud -->
+    <div class="p-6 bg-white dark:bg-gray-800 rounded-2xl shadow hover:shadow-lg hover:-translate-y-2 transition-all">
+      <div class="w-12 h-12 flex items-center justify-center rounded-full bg-violet-100 text-violet-600 mb-4">C</div>
+      <h3 class="text-xl font-bold mb-2">Cloud</h3>
+      <ul class="space-y-2 text-sm">
+        <li>✔ AWS / Azure</li>
+        <li>✔ Skalowanie</li>
+        <li>✔ Backup</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- OPINIE -->
+<section class="py-20 bg-gray-50 dark:bg-gray-900">
+  <div class="max-w-7xl mx-auto px-4 text-center mb-12">
+    <h2 class="text-3xl font-bold">Opinie klientów</h2>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto px-4">
+
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow">
+      <div class="text-amber-400 mb-2">★★★★★</div>
+      <p class="italic mb-4">Świetna strona internetowa i wzrost sprzedaży.</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 text-white flex items-center justify-center">AK</div>
+        <span>Anna Kowalska</span>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow">
+      <div class="text-amber-400 mb-2">★★★★★</div>
+      <p class="italic mb-4">Aplikacja mobilna działa perfekcyjnie.</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 text-white flex items-center justify-center">MN</div>
+        <span>Marek Nowak</span>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow">
+      <div class="text-amber-400 mb-2">★★★★★</div>
+      <p class="italic mb-4">Migracja do chmury bez problemów.</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 text-white flex items-center justify-center">KW</div>
+        <span>Katarzyna Wiśniewska</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="py-20">
+  <div class="max-w-2xl mx-auto bg-white dark:bg-gray-800 p-10 rounded-2xl shadow-md">
+    <h2 class="text-3xl font-bold mb-6 text-center">Kontakt</h2>
+
+    <form class="space-y-4">
+      <input type="text" placeholder="Imię i nazwisko"
+        class="w-full p-3 rounded-lg border dark:bg-gray-700 focus:ring-2 focus:ring-indigo-500">
+
+      <input type="email" placeholder="Email"
+        class="w-full p-3 rounded-lg border dark:bg-gray-700 focus:ring-2 focus:ring-indigo-500">
+
+      <textarea placeholder="Wiadomość"
+        class="w-full p-3 rounded-lg border dark:bg-gray-700 focus:ring-2 focus:ring-indigo-500"></textarea>
+
+      <button class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition">
+        Wyślij wiadomość
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12">
+
+    <!-- BRAND -->
+    <div>
+      <h3 class="text-2xl font-bold text-white mb-4">
+        <span class="text-indigo-500">Tech</span>Wave
+      </h3>
+      <p class="text-gray-400 mb-6">
+        Tworzymy nowoczesne rozwiązania cyfrowe dla firm na całym świecie.
+      </p>
+
+      <!-- Social -->
+      <div class="flex space-x-4">
+        <a href="#" class="hover:text-white transition">
+          <!-- FB -->
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5V9.5c0-2.5 1.5-4 3.8-4 1.1 0 2.2.2 2.2.2v2.4H15c-1.3 0-1.7.8-1.7 1.6V12H17l-.5 3h-3.2v7A10 10 0 0 0 22 12"/>
+          </svg>
+        </a>
+
+        <a href="#" class="hover:text-white transition">
+          <!-- LinkedIn -->
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0h3.6v2.2h.1c.5-1 1.8-2.2 3.7-2.2 4 0 4.7 2.6 4.7 6V24h-4v-7.5c0-1.8 0-4-2.5-4s-2.9 2-2.9 3.8V24h-4V8z"/>
+          </svg>
+        </a>
+
+        <a href="#" class="hover:text-white transition">
+          <!-- GitHub -->
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 .5A12 12 0 0 0 0 12.7c0 5.4 3.4 10 8.2 11.6.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.5-1.4-1.9-1.4-1.9-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.4-5.5-6.2 0-1.4.5-2.5 1.2-3.4-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.3a11.3 11.3 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.6 1.6.2 2.9.1 3.2.8.9 1.2 2 1.2 3.4 0 4.8-2.9 5.9-5.6 6.2.4.4.9 1.1.9 2.3v3.4c0 .3.2.7.8.6A12 12 0 0 0 24 12.7 12 12 0 0 0 12 .5z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- LINKS -->
+    <div>
+      <h4 class="text-white font-semibold mb-4">Usługi</h4>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-white transition">Web Design</a></li>
+        <li><a href="#" class="hover:text-white transition">Mobile Apps</a></li>
+        <li><a href="#" class="hover:text-white transition">Cloud</a></li>
+        <li><a href="#" class="hover:text-white transition">Konsulting IT</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div>
+      <h4 class="text-white font-semibold mb-4">Kontakt</h4>
+
+      <div class="space-y-3 text-gray-400">
+
+        <div class="flex items-center gap-3">
+          📧 <span>kontakt@techwave.pl</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          📞 <span>+48 123 456 789</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          📍 <span>Warszawa, Polska</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COPYRIGHT -->
+  <div class="border-t border-gray-700 mt-12 pt-8 text-center text-sm text-gray-500">
+    © 2026 TechWave. Wszystkie prawa zastrzeżone.
+  </div>
+</footer>
+
+</body>
+</html>

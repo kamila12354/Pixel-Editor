@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Pixel Editor</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #222;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        #toolbar,
+        #info {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        #grid {
+            display: grid;
+            gap: 1px;
+        }
+
+        .cell {
+            width: 30px;
+            height: 30px;
+            background: white;
+            border: 1px solid #999;
+            box-sizing: border-box;
+        }
+
+        .cell:hover {
+            background: lightblue;
+        }
+    </style>
+</head>
+<body>
+
+<div id="toolbar"></div>
+
+<div id="grid"></div>
+
+<div id="info"></div>
+
+<script>
+    const GRID_SIZE = 16;
+
+    const toolbar = document.getElementById("toolbar");
+
+    const colorPicker = document.createElement("input");
+    colorPicker.type = "color";
+    colorPicker.id = "color-picker";
+    colorPicker.value = "#000000";
+
+    const brushSize = document.createElement("select");
+    brushSize.id = "brush-size";
+
+    const sizes = ["1×1", "2×2", "3×3"];
+
+    for (let size of sizes) {
+        const option = document.createElement("option");
+        option.textContent = size;
+        brushSize.appendChild(option);
+    }
+
+    const eraserBtn = document.createElement("button");
+    eraserBtn.id = "eraser-btn";
+    eraserBtn.textContent = "Gumka";
+
+    const clearBtn = document.createElement("button");
+    clearBtn.id = "clear-btn";
+    clearBtn.textContent = "Wyczyść";
+
+    toolbar.append(
+        colorPicker,
+        brushSize,
+        eraserBtn,
+        clearBtn,
+    );
+
+    const grid = document.getElementById("grid");
+
+    grid.style.gridTemplateColumns =
+        `repeat(${GRID_SIZE}, 30px)`;
+
+    for (let row = 0; row < GRID_SIZE; row++) {
+
+        for (let col = 0; col < GRID_SIZE; col++) {
+
+            const cell = document.createElement("div");
+
+            cell.classList.add("cell");
+
+            cell.dataset.row = row;
+            cell.dataset.col = col;
+
+            grid.appendChild(cell);
+        }
+    }
+
+    const info = document.getElementById("info");
+
+    const rowInfo = document.createElement("span");
+    rowInfo.innerHTML =
+        `Wiersz: <span id="info-row">–</span>`;
+
+    const colInfo = document.createElement("span");
+    colInfo.innerHTML =
+        `Kolumna: <span id="info-col">–</span>`;
+
+    const countInfo = document.createElement("span");
+    countInfo.innerHTML =
+        `Aktywne: <span id="info-count">0</span>`;
+
+    info.append(
+        rowInfo,
+        colInfo,
+        countInfo
+    );
+</script>
+
+</body>
+</html>
